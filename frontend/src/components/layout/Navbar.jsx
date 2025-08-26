@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog';
 import { Input } from '../ui/input';
@@ -16,6 +17,7 @@ const Navbar = () => {
     password: '', 
     confirmPassword: '' 
   });
+  const location = useLocation();
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -35,33 +37,65 @@ const Navbar = () => {
     alert('Signup functionality is mocked. In production, this would create a new user account.');
   };
 
+  const isActive = (path) => {
+    return location.pathname === path;
+  };
+
   return (
     <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <a href="/" className="flex items-center">
+            <Link to="/" className="flex items-center">
               <div className="text-2xl font-bold text-gray-900">
                 LetsGo<span className="text-blue-600">Medicine</span>
               </div>
-            </a>
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#services" className="text-gray-700 hover:text-blue-600 transition-colors">
+            <Link 
+              to="/services" 
+              className={`transition-colors ${
+                isActive('/services') 
+                  ? 'text-blue-600 font-medium' 
+                  : 'text-gray-700 hover:text-blue-600'
+              }`}
+            >
               Services
-            </a>
-            <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">
+            </Link>
+            <Link 
+              to="/about" 
+              className={`transition-colors ${
+                isActive('/about') 
+                  ? 'text-blue-600 font-medium' 
+                  : 'text-gray-700 hover:text-blue-600'
+              }`}
+            >
               About
-            </a>
-            <a href="#how-it-works" className="text-gray-700 hover:text-blue-600 transition-colors">
+            </Link>
+            <Link 
+              to="/how-it-works" 
+              className={`transition-colors ${
+                isActive('/how-it-works') 
+                  ? 'text-blue-600 font-medium' 
+                  : 'text-gray-700 hover:text-blue-600'
+              }`}
+            >
               How It Works
-            </a>
-            <a href="#faq" className="text-gray-700 hover:text-blue-600 transition-colors">
+            </Link>
+            <Link 
+              to="/faq" 
+              className={`transition-colors ${
+                isActive('/faq') 
+                  ? 'text-blue-600 font-medium' 
+                  : 'text-gray-700 hover:text-blue-600'
+              }`}
+            >
               FAQ
-            </a>
+            </Link>
 
             {/* Login/Signup Dialog */}
             <Dialog>
@@ -182,7 +216,9 @@ const Navbar = () => {
               </DialogContent>
             </Dialog>
 
-            <Button>Get Started</Button>
+            <Link to="/services">
+              <Button>Get Started</Button>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -200,25 +236,43 @@ const Navbar = () => {
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-gray-200">
             <div className="flex flex-col space-y-4">
-              <a href="#services" className="text-gray-700 hover:text-blue-600 transition-colors">
+              <Link 
+                to="/services" 
+                className="text-gray-700 hover:text-blue-600 transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 Services
-              </a>
-              <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">
+              </Link>
+              <Link 
+                to="/about" 
+                className="text-gray-700 hover:text-blue-600 transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 About
-              </a>
-              <a href="#how-it-works" className="text-gray-700 hover:text-blue-600 transition-colors">
+              </Link>
+              <Link 
+                to="/how-it-works" 
+                className="text-gray-700 hover:text-blue-600 transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 How It Works
-              </a>
-              <a href="#faq" className="text-gray-700 hover:text-blue-600 transition-colors">
+              </Link>
+              <Link 
+                to="/faq" 
+                className="text-gray-700 hover:text-blue-600 transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 FAQ
-              </a>
+              </Link>
               <div className="flex gap-2 pt-4">
                 <Button variant="outline" size="sm" className="flex-1">
                   Log In
                 </Button>
-                <Button size="sm" className="flex-1">
-                  Get Started
-                </Button>
+                <Link to="/services" className="flex-1">
+                  <Button size="sm" className="w-full">
+                    Get Started
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
